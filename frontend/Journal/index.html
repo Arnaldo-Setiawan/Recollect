@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re:collect - New Entry</title>
+  
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inria+Sans:400,700&display=swap" rel="stylesheet" />
+  
+  <link href="./css/main.css" rel="stylesheet" />
+</head>
+<body class="theme-blue">
+  <div id="ambient-aura"></div>
+  <div class="app-container">
+    
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-circle"></div>
+        <div class="logo-img"></div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item active" onclick="attemptNavigate('../HOME/index2test.html')">
+          <div class="nav-icon icon-journal"></div>
+          <span class="nav-text">Journal</span>
+        </div>
+        <div class="nav-item" onclick="attemptNavigate('../Insights/insights.html')">
+          <div class="nav-icon icon-insights"></div>
+          <span class="nav-text">Insights</span>
+        </div>
+        <div class="nav-item" onclick="attemptNavigate('../Timeline/timeline.html')">
+          <div class="nav-icon icon-timeline"></div>
+          <span class="nav-text">Timeline</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mood-widget">
+          <div class="mood-bg"></div>
+          <span class="mood-title">This week’s mood</span>
+        </div>
+
+        <div class="spotify-widget">
+          <div class="spotify-avatar"></div>
+          <div class="text-wrapper">
+            <span class="text-top">Spotify</span>
+            <span class="text-bottom">Checking connection...</span>
+          </div>
+          <div class="spotify-arrow"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="header">
+        <div class="header-left">
+          <div class="header-avatar" onclick="attemptNavigate('../HOME/index2test.html')"></div>
+          <div class="header-titles">
+            <h1 class="title-large">New Entry</h1>
+            <span class="subtitle">DD MM YY</span>
+          </div>
+        </div>
+        
+        <div class="header-toolbars">
+          <div class="toolbar-group">
+            <div class="icon-base icon-gallery"></div>
+            <div class="icon-base icon-camera"></div>
+            <div class="icon-base icon-send"></div>
+            <div class="icon-base icon-voice"></div>
+          </div>
+          
+          <div class="toolbar-group small">
+            <div class="icon-base icon-aa"></div>
+            <div class="icon-base icon-compass"></div>
+          </div>
+
+          <div class="icon-base icon-check"></div>
+          <div class="icon-base icon-cloud"></div>
+          <div class="icon-base icon-dots">...</div>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        
+        <div class="journal-editor">
+          <span class="editor-prompt">How was your day?</span>
+          
+          <input type="text" class="journal-title" placeholder="Title" />
+          
+          <textarea class="journal-text" placeholder="Start typing"></textarea>
+
+          <div class="editor-bottom">
+            <div>
+              <div class="editor-prompt" style="margin-bottom: 12px;">How are you feeling?</div>
+              <div class="pill-row">
+                <div class="pill"><span class="pill-icon">😄</span> Happy</div>
+                <div class="pill"><span class="pill-icon">😢</span> Sad</div>
+                <div class="pill"><span class="pill-icon">😰</span> Anxious</div>
+                <div class="pill"><span class="pill-icon">😌</span> Calm</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="editor-prompt" style="margin-bottom: 12px;">Add Tags</div>
+              <div class="pill-row">
+                <div class="pill small">Overthinking</div>
+                <div class="pill small">Grateful</div>
+                <div class="pill small" style="padding: 0 16px; font-size: 20px;">+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-widgets">
+          
+          <div class="widget song">
+            <div class="widget-header">
+              <span>Linked Song</span>
+            </div>
+            
+            <div class="song-content" style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
+              
+              <div style="display: flex; gap: 15px; align-items: center;">
+                <div class="song-cover" style="width: 70px; height: 70px; flex-shrink: 0;"></div>
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                   <span class="song-title">Spotify song</span>
+                   <span class="song-artist" style="font-size: 16px;">Artist</span>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px; width: 100%;">
+                <span style="font-size: 12px; color: rgba(137,143,171,1);">1:24</span>
+                <input type="range" class="spotify-slider" min="0" max="100" value="45" />
+                <span style="font-size: 12px; color: rgba(137,143,171,1);">3:12</span>
+              </div>
+
+              <!-- Bottom: Interactive Controls -->
+              <div class="playback-controls" style="display: flex; justify-content: center; align-items: center; gap: 32px; margin-top: 5px;">
+                
+                <img id="btn-prev" src="./images/reversebutton.png" style="cursor: pointer; opacity: 0.7; width: 30px; height: 30px;" alt="Prev" />
+                
+                <!-- Dynamic Play/Pause Button -->
+                <img id="btn-play-pause" src="./images/pausebutton.png" style="cursor: pointer; width: 56px; height: 56px; transition: transform 0.1s ease;" alt="Play/Pause" />
+                
+                <img id="btn-next" src="./images/skipbutton.png" style="cursor: pointer; opacity: 0.7; width: 30px; height: 30px;" alt="Next" />
+                
+              </div>
+              
+            </div>
+          </div>
+
+          <div class="widget emotion">
+            <div class="emotion-title">AI Emotion Detection</div>
+            <div class="emotion-row" style="margin-top: 10px;">
+              <span class="emotion-label">Primary Emotion</span>
+              <span class="emotion-val">Emotion 1</span>
+            </div>
+            <div class="emotion-row" style="margin-top: 10px; justify-content: flex-start; gap: 40px;">
+              <span class="emotion-label">Secondary Emotions</span>
+            </div>
+            <div class="emotion-row" style="justify-content: space-around;">
+              <span class="emotion-val">Emotion 2</span>
+              <span class="emotion-val">Emotion 3</span>
+            </div>
+          </div>
+
+          <div class="widget reflection">
+            <div class="reflection-title">AI Reflection</div>
+            <p class="reflection-text">
+              Lorem Ipsum AI reflection about spotify song and journal relation example
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/spotify-auth.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const editId = urlParams.get('id');
+
+    const titleInput = document.querySelector('.journal-title');
+    const textInput = document.querySelector('.journal-text');
+    const moodPills = document.querySelectorAll('.editor-bottom > div:first-child .pill');
+    const saveBtn = document.querySelector('.icon-check');
+    
+    let selectedMood = "😄 Happy"; 
+    let entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+    let hasUnsavedChanges = false;
+    
+    // ==========================================
+    // INITIALIZE DEFAULT BLUE THEME
+    // ==========================================
+    const defaultAuraLayer = document.getElementById('ambient-aura');
+    if (document.body.classList.contains('theme-blue') && defaultAuraLayer) {
+        defaultAuraLayer.style.backgroundImage = 'none';
+        defaultAuraLayer.style.backgroundColor = '#1A365D'; 
+        defaultAuraLayer.style.background = 'radial-gradient(circle at center, #2B6CB0 0%, #1A202C 70%)'; 
+        defaultAuraLayer.style.opacity = '0.8';
+    }
+    
+    // ==========================================
+    // WEEKLY MOOD VISUALIZER
+    // ==========================================
+    function updateWeeklyMood() {
+      const moodWidget = document.querySelector('.mood-widget');
+      if (!moodWidget) return;
+
+      if (entries.length === 0) {
+        moodWidget.innerHTML = `
+          <div style="display: flex; align-items: center; height: 100%; padding: 0 20px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+              <span style="font-size: 16px; color: rgba(137,143,171,1);">No entries yet</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let counts = { happy: 0, sad: 0, anxious: 0, calm: 0 };
+      
+      entries.forEach(entry => {
+        if (!entry.mood) return; // Prevent crash if old entry has no mood
+        if (entry.mood.includes('Happy')) counts.happy++;
+        if (entry.mood.includes('Sad')) counts.sad++;
+        if (entry.mood.includes('Anxious')) counts.anxious++;
+        if (entry.mood.includes('Calm')) counts.calm++;
+      });
+
+      let dominantMood = 'happy';
+      let maxCount = counts.happy;
+      
+      for (const [mood, count] of Object.entries(counts)) {
+        if (count > maxCount) {
+          dominantMood = mood;
+          maxCount = count;
+        }
+      }
+
+      const visualData = {
+        happy: { text: "Mostly Joyful", emoji: "✨", glow: "rgba(255, 215, 0, 0.6)" },
+        calm:  { text: "Mostly Calm", emoji: "🌊", glow: "rgba(135, 206, 235, 0.6)" },
+        sad:   { text: "Melancholic", emoji: "🌧️", glow: "rgba(147, 112, 219, 0.6)" },
+        anxious:{ text: "Mostly Tense", emoji: "🌪️", glow: "rgba(220, 20, 60, 0.6)" }
+      };
+
+      const selected = visualData[dominantMood];
+
+      moodWidget.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 20px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+            <span style="font-size: 17px; color: rgba(218,217,219,1); font-weight: 500; letter-spacing: 0.5px;">${selected.text}</span>
+          </div>
+          <div style="font-size: 40px; filter: drop-shadow(0 0 20px ${selected.glow});">
+            ${selected.emoji}
+          </div>
+        </div>
+      `;
+      moodWidget.style.background = 'transparent';
+    }
+
+    updateWeeklyMood();
+
+    if (editId) {
+      const entryToEdit = entries.find(e => e.id == editId);
+      if (entryToEdit) {
+        titleInput.value = entryToEdit.title;
+        textInput.value = entryToEdit.text;
+        selectedMood = entryToEdit.mood;
+      }
+    }
+
+    moodPills.forEach(pill => {
+      if (pill.innerText.trim() === selectedMood) {
+        pill.classList.add('active-mood');
+      }
+
+      pill.addEventListener('click', () => {
+        moodPills.forEach(p => p.classList.remove('active-mood'));
+        pill.classList.add('active-mood');
+        selectedMood = pill.innerText.trim();
+      });
+    });
+
+    function saveEntry() {
+      if (!textInput.value.trim() && !titleInput.value.trim()) {
+        alert("Please write something in your journal before saving!");
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB');
+      const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      if (editId) {
+        const index = entries.findIndex(e => e.id == editId);
+        if (index !== -1) {
+          entries[index].title = titleInput.value || 'Untitled Entry';
+          entries[index].text = textInput.value;
+          entries[index].mood = selectedMood;
+          entries[index].time = timeStr; 
+          entries[index].date = dateStr;
+        }
+      } else {
+        const newEntry = {
+          id: Date.now(),
+          title: titleInput.value || 'Untitled Entry',
+          text: textInput.value,
+          mood: selectedMood,
+          date: dateStr,
+          time: timeStr
+        };
+        entries.unshift(newEntry); 
+      }
+
+      localStorage.setItem('recollect_entries', JSON.stringify(entries));
+      hasUnsavedChanges = false;
+      updateWeeklyMood();
+      window.location.href = '../HOME/index2test.html'; 
+    }
+
+    saveBtn.setAttribute('role', 'button');
+    saveBtn.tabIndex = 0;
+    saveBtn.title = 'Save entry';
+    saveBtn.addEventListener('click', saveEntry);
+    saveBtn.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        saveEntry();
+      }
+    });
+
+    // ==========================================
+    // THE BACKEND CONNECTION (SPOTIFY + AI)
+    // ==========================================
+    async function fetchCurrentlyPlaying() {
+      try {
+        const response = await fetch('http://localhost:8000/process-currently-playing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        document.querySelector('.song-title').innerText = data.spotify.name;
+        document.querySelector('.song-artist').innerText = data.spotify.artist;
+        
+        if (data.spotify.album && data.spotify.album.imageUrl) {
+          const coverArtUrl = data.spotify.album.imageUrl;
+          const coverArt = document.querySelector('.song-cover');
+          coverArt.style.backgroundImage = `url(${coverArtUrl})`;
+          coverArt.style.backgroundSize = 'cover';
+
+          const aura = document.getElementById('ambient-aura');
+          if (aura) {
+            aura.style.backgroundImage = `url(${coverArtUrl})`;
+          }
+        }
+
+        if (data.coordinates) {
+          const v = data.coordinates.v; 
+          const e = data.coordinates.e; 
+
+          let primaryMood = "Neutral";
+          let sec1 = "Balanced";
+          let sec2 = "Steady";
+
+          if (v > 0.6 && e > 0.6) {
+            primaryMood = "Joyful / Energetic"; sec1 = "Upbeat"; sec2 = "Excited";
+          } else if (v > 0.6 && e <= 0.6) {
+            primaryMood = "Peaceful / Calm"; sec1 = "Serene"; sec2 = "Relaxed";
+          } else if (v <= 0.4 && e > 0.6) {
+            primaryMood = "Anxious / Frantic"; sec1 = "Tense"; sec2 = "Restless";
+          } else if (v <= 0.4 && e <= 0.6) {
+            primaryMood = "Sad / Melancholic"; sec1 = "Nostalgic"; sec2 = "Somber";
+          }
+
+          const emotionVals = document.querySelectorAll('.emotion-val');
+          if (emotionVals.length >= 3) {
+            emotionVals[0].innerText = primaryMood; 
+            emotionVals[1].innerText = sec1;        
+            emotionVals[2].innerText = sec2;        
+          }
+          
+          if (data.content) {
+             document.querySelector('.reflection-text').innerText = data.content;
+          }
+
+          const songWidget = document.querySelector('.widget.song');
+          if (songWidget) {
+            const minSpeed = 6;   
+            const maxSpeed = 1.5; 
+            const pulseDuration = minSpeed - (e * (minSpeed - maxSpeed));
+            songWidget.style.animation = `glassy-pulse ${pulseDuration.toFixed(2)}s infinite ease-in-out`;
+          }
+        } 
+      } catch (error) {
+        console.error("Connection failed! Is the Python server running?", error);
+      }
+    }
+
+    // ==========================================
+    // SPOTIFY PLAYBACK CONTROLS
+    // ==========================================
+    let auraTimer; 
+    let isPlaying = true; // Assumes music is playing on load
+    const playPauseBtn = document.getElementById('btn-play-pause');
+
+    async function controlSpotify(action) {
+      const aura = document.getElementById('ambient-aura');
+      
+      if (aura) {
+        clearTimeout(auraTimer); 
+        if (action === 'pause') {
+          aura.classList.add('is-paused');
+        } else if (action === 'play') {
+          auraTimer = setTimeout(() => { aura.classList.remove('is-paused'); }, 3000);
+        } else {
+          aura.classList.remove('is-paused');
+        }
+      }
+
+      try {
+        const response = await fetch(`http://localhost:8000/spotify/control/${action}`, {
+          method: 'POST'
+        });
+        if (response.ok) {
+          setTimeout(fetchCurrentlyPlaying, 1000);
+        }
+      } catch (error) {
+        console.error("Backend connection failed", error);
+      }
+    }
+
+    // Interactive Play/Pause swap
+    playPauseBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        controlSpotify('pause');
+        playPauseBtn.src = "./images/playbutton.png";
+      } else {
+        controlSpotify('play');
+        playPauseBtn.src = "./images/pausebutton.png";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => controlSpotify('previous'));
+    document.getElementById('btn-next').addEventListener('click', () => controlSpotify('next'));
+    
+    // Hover effects for the images
+    document.querySelectorAll('.playback-controls img').forEach(btn => {
+      btn.addEventListener('mouseover', () => {
+        if(btn.id === 'btn-play-pause') btn.style.transform = 'scale(1.05)';
+        else btn.style.opacity = '1';
+      });
+      btn.addEventListener('mouseout', () => {
+        if(btn.id === 'btn-play-pause') btn.style.transform = 'scale(1)';
+        else btn.style.opacity = '0.7';
+      });
+    });
+
+    fetchCurrentlyPlaying();
+
+    // ==========================================
+    // UNSAVED CHANGES PROTECTION
+    // ==========================================
+    document.querySelector('.journal-title').addEventListener('input', () => { hasUnsavedChanges = true; });
+    document.querySelector('.journal-text').addEventListener('input', () => { hasUnsavedChanges = true; });
+    document.querySelectorAll('.editor-bottom .pill').forEach(pill => {
+      pill.addEventListener('click', () => { hasUnsavedChanges = true; });
+    });
+
+    window.attemptNavigate = function(url) {
+      if (hasUnsavedChanges) {
+        if (confirm("You have unsaved changes. Are you sure you want to discard them?")) {
+          window.location.href = url;
+        }
+      } else {
+        window.location.href = url;
+      }
+    };
+
+    window.addEventListener('beforeunload', (e) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = ''; 
+        return ''; 
+      }
+    });
+
+    // ==========================================
+    // CINEMATIC FOCUS MODE
+    // ==========================================
+    const textInputs = [
+      document.querySelector('.journal-title'), 
+      document.querySelector('.journal-text')
+    ];
+    
+    textInputs.forEach(input => {
+      if (!input) return;
+      input.addEventListener('focus', () => { document.body.classList.add('is-focused'); });
+      input.addEventListener('blur', () => { document.body.classList.remove('is-focused'); });
+    });
+
+    function stopWriting() {
+      const activeElement = document.activeElement;
+      if (activeElement === titleInput || activeElement === textInput) {
+        activeElement.blur();
+      }
+      document.body.classList.remove('is-focused');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        stopWriting();
+        return;
+      }
+
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault();
+        saveEntry();
+      }
+    });
+  
+    // ==========================================
+    // DYNAMIC TYPING AURA
+    // ==========================================
+    const typingAura = document.getElementById('ambient-aura');
+    let keystrokeCount = 0;
+    let typingTimer;
+
+    document.querySelector('.journal-text').addEventListener('input', () => {
+      keystrokeCount++;
+      let intensity = keystrokeCount / 20; 
+      if (intensity > 1) intensity = 1; 
+      let curvedIntensity = Math.pow(intensity, 2);
+
+      if (typingAura && !document.body.classList.contains('theme-blue')) {
+        typingAura.style.transition = 'opacity 0.1s ease-out, transform 0.1s ease-out, background-image 1.5s ease-in-out';
+        const dynamicOpacity = 0.5 + (curvedIntensity * 0.25);
+        const dynamicScale = 1 + (curvedIntensity * 0.03);
+        typingAura.style.opacity = dynamicOpacity;
+        typingAura.style.transform = `scale(${dynamicScale})`;
+      }
+
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        keystrokeCount = 0; 
+        if (typingAura && !typingAura.classList.contains('is-paused') && !document.body.classList.contains('theme-blue')) {
+          typingAura.style.transition = 'opacity 1.5s ease-in-out, transform 1.5s ease-in-out, background-image 1.5s ease-in-out';
+          typingAura.style.opacity = '0.5'; 
+          typingAura.style.transform = 'scale(1)';
+        }
+      }, 400); 
+    });
+
+    // ==========================================
+    // THEME TOGGLE (THREE DOTS)
+    // ==========================================
+    const dotsBtn = document.querySelector('.icon-dots');
+    const auraLayer = document.getElementById('ambient-aura');
+
+    dotsBtn.addEventListener('click', () => {
+      document.body.classList.toggle('theme-blue');
+
+      if (document.body.classList.contains('theme-blue')) {
+        if (auraLayer) {
+           auraLayer.style.backgroundImage = 'none';
+           auraLayer.style.backgroundColor = '#1A365D'; 
+           auraLayer.style.background = 'radial-gradient(circle at center, #2B6CB0 0%, #1A202C 70%)'; 
+           auraLayer.style.opacity = '0.8';
+        }
+      } else {
+        if (auraLayer) {
+           const coverArt = document.querySelector('.song-cover');
+           const currentArt = coverArt.style.backgroundImage;
+           
+           if (currentArt && currentArt !== 'none') {
+               auraLayer.style.background = 'none'; 
+               auraLayer.style.backgroundImage = currentArt;
+               auraLayer.style.backgroundColor = 'transparent';
+               auraLayer.style.opacity = '0.5'; 
+           } else {
+               auraLayer.style.background = 'none';
+               auraLayer.style.backgroundColor = 'transparent';
+           }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

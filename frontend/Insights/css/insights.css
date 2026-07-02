@@ -1,0 +1,112 @@
+/* ==========================================
+   INSIGHTS PAGE SPECIFIC STYLES
+   ========================================== */
+   .insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .insight-card {
+    background: rgba(18,28,54,1);
+    border: 2px solid rgba(31,39,55,1);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(121, 163, 245, 0.1);
+    border-color: rgba(121, 163, 245, 0.3);
+  }
+  
+  .card-heading {
+    color: rgba(218,217,219,1);
+    font-size: 20px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(31,39,55,1);
+    padding-bottom: 15px;
+  }
+  .timeline-modal-item {
+    margin-bottom: 20px;
+    border-left: 2px solid #79a3f5;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border-radius: 8px;
+}
+
+/* This is the "diff colour" on hover */
+.timeline-modal-item:hover {
+    background: rgba(121, 163, 245, 0.15); 
+}
+  
+  /* Mood Progress Bars */
+  .mood-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .mood-widget {
+    width: 260px;
+    height: 90px; /* <--- This is the fix! Squashed down from 250px */
+    background: rgba(26,36,66,1);
+    border: 2px solid rgba(31,39,55,1);
+    border-radius: 15px;
+    position: relative;
+  }
+  
+  .mood-label {
+    width: 80px;
+    color: rgba(137,143,171,1);
+    font-size: 14px;
+  }
+  
+  .progress-track {
+    flex-grow: 1;
+    height: 12px;
+    background: rgba(9,16,32,1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 0%;
+  }
+  
+  .mood-count {
+    width: 30px;
+    text-align: right;
+    color: rgba(218,217,219,1);
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  /* Total Stats Area */
+  .stat-box {
+    background: rgba(25,36,67,1);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .stat-number {
+    font-size: 40px;
+    color: rgba(121,163,245,1);
+    font-family: 'Inria Sans', sans-serif;
+  }
+  
+  .stat-label {
+    color: rgba(137,143,171,1);
+    font-size: 14px;
+    margin-top: 5px;
+  }

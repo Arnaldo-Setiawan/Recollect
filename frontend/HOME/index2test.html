@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re:collect Dashboard</title>
+  
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inria+Sans:400,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inria+Serif:400,700&display=swap" rel="stylesheet" />
+  
+  <link href="./css/main2.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-container">
+      
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-circle"></div>
+        <div class="logo-img"></div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item active">
+          <div class="nav-icon icon-journal"></div>
+          <span class="nav-text">Journal</span>
+        </div>
+        <!-- Connected to the Insights Page -->
+        <div class="nav-item" onclick="window.location.href='../Insights/insights.html'">
+          <div class="nav-icon icon-insights"></div>
+          <span class="nav-text">Insights</span>
+        </div>
+        <div class="nav-item"onclick="window.location.href='../Timeline/timeline.html'">
+          <div class="nav-icon icon-timeline"></div>
+          <span class="nav-text">Timeline</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mood-widget">
+          <div class="mood-bg"></div>
+          <span class="mood-title">This week’s mood</span>
+        </div>
+
+        <div class="spotify-widget">
+          <div class="spotify-avatar"></div>
+          <div class="text-wrapper">
+            <span class="text-top">Spotify</span>
+            <span class="text-bottom">Checking connection...</span>
+          </div>
+          <div class="spotify-arrow"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <header class="header">
+        <div class="greeting-box">
+          <h1 class="title-large">Good afternoon,</h1>
+          <span class="subtitle">Here’s an overview of your mental space.</span>
+        </div>
+        
+        <div class="top-actions">
+          <div class="icon-btn btn-search"></div>
+          <div class="icon-btn btn-bell"></div>
+          <div class="profile-pic"></div>
+        </div>
+      </header>
+
+      <div class="section-title-wrapper">
+        <h2 class="section-title">Recent Journals</h2>
+        <div class="btn-new-entry">+ New Entry</div>
+        <div class="btn-view-all">View All</div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Javascript injects cards here -->
+      </div>
+
+      <h2 class="section-title" style="margin-top: 40px;">Quick Actions</h2>
+      
+      <div class="quick-actions-grid">
+        
+        <div class="action-card">
+          <div class="action-icon"></div>
+          <div class="action-text">
+            <span class="action-title">Voice Journal</span>
+            <span class="action-desc">Speak your thoughts</span>
+          </div>
+        </div>
+
+        <div class="action-card" onclick="window.location.href='../Insights/insights.html'">
+          <div class="action-icon"></div>
+          <div class="action-text">
+            <span class="action-title">Insights</span>
+            <span class="action-desc">View emotional patterns</span>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+  <div id="timeline-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>All Journals</h2>
+        <button class="close-btn" onclick="closeTimeline()">×</button>
+      </div>
+      <div class="modal-body" id="modal-timeline-list">
+        </div>
+    </div>
+  </div>
+
+  <script src="../shared/spotify-auth.js"></script>
+  <script src="../shared/ui-placeholders.js"></script>
+  <script>
+    const cardsGrid = document.querySelector('.cards-grid');
+
+    // 1. DYNAMIC WEEKLY MOOD WIDGET LOGIC
+    function updateWeeklyMood() {
+      const moodWidget = document.querySelector('.mood-widget');
+      if (!moodWidget) return;
+
+      const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+
+      if (entries.length === 0) {
+        moodWidget.innerHTML = `
+          <div style="display: flex; align-items: center; height: 100%; padding: 0 20px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+              <span style="font-size: 16px; color: rgba(137,143,171,1);">No entries yet</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let counts = { happy: 0, sad: 0, anxious: 0, calm: 0 };
+      
+      entries.forEach(entry => {
+        if (!entry.mood) return;
+        if (entry.mood.includes('Happy')) counts.happy++;
+        if (entry.mood.includes('Sad')) counts.sad++;
+        if (entry.mood.includes('Anxious')) counts.anxious++;
+        if (entry.mood.includes('Calm')) counts.calm++;
+      });
+
+      let dominantMood = 'happy';
+      let maxCount = counts.happy;
+      
+      for (const [mood, count] of Object.entries(counts)) {
+        if (count > maxCount) {
+          dominantMood = mood;
+          maxCount = count;
+        }
+      }
+
+      const visualData = {
+        happy: { text: "Mostly Joyful", emoji: "✨", glow: "rgba(255, 215, 0, 0.6)" },
+        calm:  { text: "Mostly Calm", emoji: "🌊", glow: "rgba(135, 206, 235, 0.6)" },
+        sad:   { text: "Melancholic", emoji: "🌧️", glow: "rgba(147, 112, 219, 0.6)" },
+        anxious:{ text: "Mostly Tense", emoji: "🌪️", glow: "rgba(220, 20, 60, 0.6)" }
+      };
+
+      const selected = visualData[dominantMood];
+
+      moodWidget.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 20px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+            <span style="font-size: 17px; color: rgba(218,217,219,1); font-weight: 500; letter-spacing: 0.5px;">${selected.text}</span>
+          </div>
+          <div style="font-size: 40px; filter: drop-shadow(0 0 20px ${selected.glow});">
+            ${selected.emoji}
+          </div>
+        </div>
+      `;
+      
+      // Keeps the widget matching the main2.css styling rather than transparent
+      moodWidget.style.background = 'rgba(26,36,66,1)';
+    }
+
+    // 2. LOAD RECENT JOURNALS
+    function loadEntries() {
+      const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+
+      if (entries.length === 0) {
+        cardsGrid.innerHTML = '<p style="color: #898FAB; font-size: 16px; margin-top: 20px;">No entries yet. Create a new entry to see it here!</p>';
+        return;
+      }
+
+      cardsGrid.innerHTML = '';
+
+      entries.forEach((entry, index) => {
+        const imgClass = `img-${(index % 3) + 1}`;
+        const shortText = entry.text.length > 80 ? entry.text.substring(0, 80) + '...' : entry.text;
+        
+        const displayMood = entry.mood || "💭 Untagged";
+        
+        let badgeColor = "rgba(31, 39, 55, 0.8)"; 
+        if (displayMood.includes("Happy")) badgeColor = "rgba(40, 167, 69, 0.8)"; 
+        if (displayMood.includes("Sad")) badgeColor = "rgba(0, 123, 255, 0.8)";   
+        if (displayMood.includes("Anxious")) badgeColor = "rgba(255, 193, 7, 0.8)"; 
+        if (displayMood.includes("Calm")) badgeColor = "rgba(23, 162, 184, 0.8)";   
+
+        const cardHTML = `
+          <div class="journal-card" style="cursor: pointer;" onclick="editEntry(${entry.id})">
+            <div class="card-img ${imgClass}">
+              <div class="card-img-header">
+                <span class="card-date">${entry.date}</span>
+                <div class="mood-badge" style="background-color: ${badgeColor}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                  ${displayMood}
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${entry.title}</h3>
+              <p class="card-desc">${shortText}</p>
+              
+              <div class="song-widget">
+                <div class="song-cover"></div>
+                <div class="song-info">
+                  <span class="song-title">Spotify song</span>
+                  <span class="song-artist">Artist</span>
+                </div>
+              </div>
+              
+              <div class="card-footer">
+                <span>${entry.time}</span>
+                <span style="font-weight: bold; padding: 0 5px; cursor: pointer;" onclick="deleteEntry(event, ${entry.id})">...</span>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        cardsGrid.innerHTML += cardHTML;
+      });
+    }
+
+    // Initialize Dashboard
+    loadEntries();
+    updateWeeklyMood();
+
+    // Utility Functions
+    window.editEntry = function(id) {
+      window.location.href = '../Journal/index.html?id=' + id;
+    };
+
+    document.querySelector('.btn-new-entry').addEventListener('click', () => {
+       window.location.href = '../Journal/index.html';
+    });
+
+    window.deleteEntry = function(event, id) {
+      event.stopPropagation(); 
+      if (confirm("Are you sure you want to delete this journal entry?")) {
+        let entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+        entries = entries.filter(e => e.id !== id);
+        localStorage.setItem('recollect_entries', JSON.stringify(entries));
+        loadEntries(); 
+        updateWeeklyMood(); // Recalculate mood if entry is deleted
+      }
+    };
+    
+    const modal = document.getElementById('timeline-modal');
+const modalList = document.getElementById('modal-timeline-list');
+
+// Open Modal
+document.querySelector('.btn-view-all').addEventListener('click', () => {
+    modal.style.display = 'flex';
+    renderModalTimeline();
+});
+
+// Close Modal
+function closeTimeline() {
+    modal.style.display = 'none';
+}
+
+// Render content inside the modal
+function renderModalTimeline() {
+    const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+    modalList.innerHTML = '';
+    
+    entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    entries.forEach(entry => {
+        modalList.innerHTML += `
+            <div style="margin-bottom: 20px; border-left: 2px solid #79a3f5; padding-left: 15px; cursor: pointer;" 
+                 onclick="editEntry(${entry.id})">
+                <div style="font-size: 12px; color: #898FAB;">${entry.date} at ${entry.time}</div>
+                <h3 style="color:white;">${entry.title}</h3>
+                <p style="color: #c0c0c0; font-size: 14px;">${entry.text.substring(0, 100)}...</p>
+            </div>
+        `;
+    });
+}
+  
+  </script>
+
+</body>
+</html>

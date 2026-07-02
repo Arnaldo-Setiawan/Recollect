@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timeline | Re:collect</title>
+  
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inria+Sans:400,700&display=swap" rel="stylesheet" />
+  
+  <link href="../HOME/css/main2.css" rel="stylesheet" />
+  
+  <style>
+    /* Timeline specific styles */
+    .timeline-container { padding: 40px; position: relative; }
+    .timeline-line { border-left: 2px solid rgba(137,143,171,0.3); margin-left: 20px; padding-left: 40px; }
+    .timeline-item { margin-bottom: 40px; position: relative; }
+    .timeline-item::before { 
+        content: ''; position: absolute; left: -49px; top: 5px; 
+        width: 16px; height: 16px; border-radius: 50%; background: #79a3f5; 
+        border: 4px solid rgba(26,36,66,1); 
+    }
+    .date-label { color: #898FAB; font-size: 13px; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+    .timeline-card { background: rgba(31, 39, 55, 0.6); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+
+    /* Kill hover/pointer for Timeline link only */
+    .nav-menu .nav-item:nth-child(3) {
+        pointer-events: none !important;
+        cursor: default !important;
+        opacity: 1 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-circle"></div>
+        <div class="logo-img"></div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item" onclick="window.location.href='../HOME/index2test.html'">
+          <div class="nav-icon icon-journal"></div>
+          <span class="nav-text">Journal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='../Insights/insights.html'">
+          <div class="nav-icon icon-insights"></div>
+          <span class="nav-text">Insights</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon icon-timeline"></div>
+          <span class="nav-text">Timeline</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mood-widget">
+          <div class="mood-bg"></div>
+          <span class="mood-title">This week’s mood</span>
+        </div>
+
+        <div class="spotify-widget">
+          <div class="spotify-avatar"></div>
+          <div class="text-wrapper">
+            <span class="text-top">Spotify</span>
+            <span class="text-bottom">Checking connection...</span>
+          </div>
+          <div class="spotify-arrow"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="greeting-box">
+          <h1 class="title-large">Timeline</h1>
+          <span class="subtitle">A chronological view of your entries.</span>
+        </div>
+      </header>
+
+      <div class="timeline-container">
+        <div class="timeline-line" id="timeline-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/spotify-auth.js"></script>
+  <script>
+    const list = document.getElementById('timeline-list');
+    const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+
+    // Chronological order (Newest first)
+    entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    entries.forEach(entry => {
+      list.innerHTML += `
+        <div class="timeline-item">
+          <div class="date-label">${entry.date} at ${entry.time}</div>
+          <div class="timeline-card">
+            <h3 style="color:white; margin: 0 0 10px 0;">${entry.title}</h3>
+            <p style="color: rgba(218,217,219,0.8);">${entry.text}</p>
+            <div class="mood-badge" style="display:inline-block; margin-top:10px; background:rgba(121, 163, 245, 0.2); padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+              ${entry.mood}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    // EXACT WIDGET LOGIC FROM INSIGHTS.HTML
+    function updateWeeklyMood() {
+      const moodWidget = document.querySelector('.mood-widget');
+      if (!moodWidget) return;
+
+      const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+
+      if (entries.length === 0) {
+        moodWidget.innerHTML = `
+          <div style="display: flex; align-items: center; height: 100%; padding: 0 20px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+              <span style="font-size: 16px; color: rgba(137,143,171,1);">No entries yet</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let counts = { happy: 0, sad: 0, anxious: 0, calm: 0 };
+      entries.forEach(entry => {
+        if (!entry.mood) return;
+        if (entry.mood.includes('Happy')) counts.happy++;
+        if (entry.mood.includes('Sad')) counts.sad++;
+        if (entry.mood.includes('Anxious')) counts.anxious++;
+        if (entry.mood.includes('Calm')) counts.calm++;
+      });
+
+      let dominantMood = 'happy';
+      let maxCount = counts.happy;
+      for (const [mood, count] of Object.entries(counts)) {
+        if (count > maxCount) { dominantMood = mood; maxCount = count; }
+      }
+
+      const visualData = {
+        happy: { text: "Mostly Joyful", emoji: "✨", glow: "rgba(255, 215, 0, 0.6)" },
+        calm:  { text: "Mostly Calm", emoji: "🌊", glow: "rgba(135, 206, 235, 0.6)" },
+        sad:   { text: "Melancholic", emoji: "🌧️", glow: "rgba(147, 112, 219, 0.6)" },
+        anxious:{ text: "Mostly Tense", emoji: "🌪️", glow: "rgba(220, 20, 60, 0.6)" }
+      };
+
+      const selected = visualData[dominantMood];
+
+      moodWidget.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 20px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+            <span style="font-size: 17px; color: rgba(218,217,219,1); font-weight: 500; letter-spacing: 0.5px;">${selected.text}</span>
+          </div>
+          <div style="font-size: 40px; filter: drop-shadow(0 0 20px ${selected.glow});">
+            ${selected.emoji}
+          </div>
+        </div>
+      `;
+      moodWidget.style.background = 'transparent';
+    }
+
+    updateWeeklyMood();
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re:collect - Insights</title>
+  
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Inria+Sans:400,700&display=swap" rel="stylesheet" />
+  
+  <!-- 1. Pulls the global dashboard styling from your HOME folder -->
+  <link href="../HOME/css/main2.css" rel="stylesheet" />
+  
+  <!-- 2. Pulls the specific Insights styling -->
+  <link href="./css/insights.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-container">
+      
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-circle"></div>
+        <div class="logo-img"></div>
+      </div>
+
+      <nav class="nav-menu">
+        <!-- FIXED: Links back to your dashboard -->
+        <div class="nav-item" onclick="window.location.href='../HOME/index2test.html'">
+          <div class="nav-icon icon-journal"></div>
+          <span class="nav-text">Journal</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon icon-insights"></div>
+          <span class="nav-text">Insights</span>
+        </div>
+        <div class="nav-item"onclick="window.location.href='../Timeline/timeline.html'">
+          <div class="nav-icon icon-timeline"></div>
+          <span class="nav-text">Timeline</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mood-widget">
+          <div class="mood-bg"></div>
+          <span class="mood-title">This week’s mood</span>
+        </div>
+
+        <div class="spotify-widget">
+          <div class="spotify-avatar"></div>
+          <div class="text-wrapper">
+            <span class="text-top">Spotify</span>
+            <span class="text-bottom">Checking connection...</span>
+          </div>
+          <div class="spotify-arrow"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="header">
+        <div class="greeting-box">
+          <h1 class="title-large">Emotional Insights</h1>
+          <span class="subtitle">A breakdown of your mental space based on your entries.</span>
+        </div>
+        <div class="top-actions">
+        </div>
+      </header>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <h2 class="card-heading">Mood Distribution</h2>
+          <div id="mood-bars-container"></div>
+        </div>
+
+        <div class="insight-card">
+          <h2 class="card-heading">Overview</h2>
+          <div class="stat-box">
+            <div class="stat-number" id="total-entries">0</div>
+            <div class="stat-label">Total Journals Written</div>
+          </div>
+          <div class="stat-box" style="margin-top: 15px;">
+            <div class="stat-number" id="dominant-mood" style="color: #28a745; font-size: 30px;">-</div>
+            <div class="stat-label">Most Frequent Emotion</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/spotify-auth.js"></script>
+  <script>
+    const entries = JSON.parse(localStorage.getItem('recollect_entries')) || [];
+    
+    // SIDEBAR WIDGET LOGIC
+    function updateWeeklyMood() {
+      const moodWidget = document.querySelector('.mood-widget');
+      if (!moodWidget) return;
+
+      if (entries.length === 0) {
+        moodWidget.innerHTML = `
+          <div style="display: flex; align-items: center; height: 100%; padding: 0 20px;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+              <span style="font-size: 16px; color: rgba(137,143,171,1);">No entries yet</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let counts = { happy: 0, sad: 0, anxious: 0, calm: 0 };
+      
+      entries.forEach(entry => {
+        if (!entry.mood) return;
+        if (entry.mood.includes('Happy')) counts.happy++;
+        if (entry.mood.includes('Sad')) counts.sad++;
+        if (entry.mood.includes('Anxious')) counts.anxious++;
+        if (entry.mood.includes('Calm')) counts.calm++;
+      });
+
+      let dominantMood = 'happy';
+      let maxCount = counts.happy;
+      
+      for (const [mood, count] of Object.entries(counts)) {
+        if (count > maxCount) {
+          dominantMood = mood;
+          maxCount = count;
+        }
+      }
+
+      const visualData = {
+        happy: { text: "Mostly Joyful", emoji: "✨", glow: "rgba(255, 215, 0, 0.6)" },
+        calm:  { text: "Mostly Calm", emoji: "🌊", glow: "rgba(135, 206, 235, 0.6)" },
+        sad:   { text: "Melancholic", emoji: "🌧️", glow: "rgba(147, 112, 219, 0.6)" },
+        anxious:{ text: "Mostly Tense", emoji: "🌪️", glow: "rgba(220, 20, 60, 0.6)" }
+      };
+
+      const selected = visualData[dominantMood];
+
+      moodWidget.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 20px;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="color: rgba(218,217,219,0.7); font-size: 13px;">This week's mood</span>
+            <span style="font-size: 17px; color: rgba(218,217,219,1); font-weight: 500; letter-spacing: 0.5px;">${selected.text}</span>
+          </div>
+          <div style="font-size: 40px; filter: drop-shadow(0 0 20px ${selected.glow});">
+            ${selected.emoji}
+          </div>
+        </div>
+      `;
+      moodWidget.style.background = 'transparent';
+    }
+
+    updateWeeklyMood();
+
+    // MAIN INSIGHTS DASHBOARD LOGIC
+    let moodCounts = { "Happy": 0, "Sad": 0, "Anxious": 0, "Calm": 0, "Untagged": 0 };
+
+    entries.forEach(entry => {
+      let mood = entry.mood || "Untagged";
+      if (mood.includes("Happy")) moodCounts["Happy"]++;
+      else if (mood.includes("Sad")) moodCounts["Sad"]++;
+      else if (mood.includes("Anxious")) moodCounts["Anxious"]++;
+      else if (mood.includes("Calm")) moodCounts["Calm"]++;
+      else moodCounts["Untagged"]++;
+    });
+
+    const totalEntries = entries.length;
+    document.getElementById('total-entries').innerText = totalEntries;
+
+    const container = document.getElementById('mood-bars-container');
+    const colors = {
+      "Happy": "rgba(40, 167, 69, 1)",   
+      "Calm": "rgba(23, 162, 184, 1)",    
+      "Anxious": "rgba(255, 193, 7, 1)",  
+      "Sad": "rgba(0, 123, 255, 1)",      
+      "Untagged": "rgba(137, 143, 171, 1)"
+    };
+
+    let maxInsightCount = 0;
+    let dominantMoodName = "-";
+
+    Object.keys(moodCounts).forEach(mood => {
+      const count = moodCounts[mood];
+      if (count > 0) {
+        if (count > maxInsightCount && mood !== "Untagged") {
+          maxInsightCount = count;
+          dominantMoodName = mood;
+        }
+
+        const percentage = Math.round((count / totalEntries) * 100);
+
+        const row = document.createElement('div');
+        row.className = 'mood-row';
+        row.innerHTML = `
+          <div class="mood-label">${mood}</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="background-color: ${colors[mood]};" data-width="${percentage}%"></div>
+          </div>
+          <div class="mood-count">${count}</div>
+        `;
+        container.appendChild(row);
+      }
+    });
+
+    document.getElementById('dominant-mood').innerText = dominantMoodName;
+    if(dominantMoodName !== "-") {
+       document.getElementById('dominant-mood').style.color = colors[dominantMoodName];
+    }
+
+    setTimeout(() => {
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-width');
+      });
+    }, 100); 
+  </script>
+</body>
+</html>

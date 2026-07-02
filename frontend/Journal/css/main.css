@@ -1,0 +1,717 @@
+/* ==========================================
+   CUSTOM SCROLLBAR & HIGHLIGHT (GLASS MODE)
+   ========================================== */
+   ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2); 
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2); 
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4); 
+  }
+  
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  
+  ::selection {
+    background: rgba(255, 255, 255, 0.25); 
+    color: #fff;
+  }
+  
+  :root {
+    color-scheme: dark;
+  }
+  
+  /* ==========================================
+     RESET & BASE STYLES
+     ========================================== */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: url("../images/v102_53.png") no-repeat center center;
+    background-size: cover;
+    background-color: #091120;
+    color: #e2e8f0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+  }
+  
+  .app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 13px;
+    gap: 16px;
+    position: relative; 
+    z-index: 10;        
+  }
+  
+  /* ==========================================
+     SIDEBAR & MAIN PANELS (GLASS MODE)
+     ========================================== */
+  .sidebar {
+    width: 289px;
+    background: rgba(0, 0, 0, 0.35);   
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex-shrink: 0;
+  }
+  
+  .main-content {
+    flex-grow: 1;
+    background: rgba(0, 0, 0, 0.35);   
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  /* ==========================================
+     SIDEBAR CONTENTS
+     ========================================== */
+  .logo-container {
+    display: flex;
+    align-items: center;
+    margin-top: 27px;
+    margin-left: 15px;
+    height: 70px;
+    position: relative;
+    z-index: 3;
+  }
+  
+  .logo-img {
+    width: 270px;
+    height: 70px;
+    background: url("../images/v50_7.png") no-repeat center center;
+    background-size: cover;
+    position: absolute;
+    left: -10px;
+    top: 5px;
+  }
+  
+  .logo-circle {
+    width: 40px;
+    height: 40px;
+    background: rgba(217,217,217,1);
+    border-radius: 50%;
+    position: relative;
+    left: 14px;
+    z-index: -1;
+  }
+  
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+    z-index: 3;
+  }
+  
+  .nav-item {
+    display: flex;
+    align-items: center;
+    width: 260px;
+    height: 50px;
+    margin: 0 auto;
+    padding-left: 35px;
+    gap: 15px;
+    cursor: pointer;
+  }
+  
+  .nav-item.active {
+    background: url("../images/v62_34.png") no-repeat center center;
+    background-size: cover;
+  }
+  
+  /* 4. Sidebar Navigation: "The Slide" */
+  .nav-item {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav-item:not(.active):hover {
+    transform: translateX(10px); 
+    background-color: rgba(255, 255, 255, 0.03); 
+    border-radius: 10px;
+  }
+
+  .nav-icon {
+    width: 30px;
+    height: 30px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+  
+  .icon-journal { background-image: url("../images/v113_108.png"); }
+  .icon-insights { background-image: url("../images/v113_112.png"); }
+  .icon-playlists { background-image: url("../images/v113_116.png"); }
+  .icon-timeline { background-image: url("../images/v113_118.png"); }
+  .icon-media { background-image: url("../images/v113_126.png"); }
+  
+  .nav-text {
+    color: rgba(255,255,255,1);
+    font-size: 20px;
+  }
+  
+  .sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 25px;
+    z-index: 3;
+  }
+  
+  .mood-widget {
+    width: 260px;
+    height: 90px;
+    background: transparent;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px; 
+    position: relative;
+  }
+  
+  .mood-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("../images/v102_49.png") no-repeat center center;
+    background-size: cover;
+    border-radius: 13px; 
+    display: none; 
+  }
+  
+  .mood-title {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: rgba(218,217,219,1);
+    font-size: 15px;
+  }
+  
+  .spotify-widget {
+    width: 260px;
+    height: 75px;
+    background: url("../images/v102_17.png") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: filter 0.2s ease, transform 0.2s ease;
+  }
+
+  .spotify-widget:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+
+  .spotify-widget:focus-visible {
+    outline: 2px solid #79a3f5;
+    outline-offset: 2px;
+  }
+
+  .spotify-widget[data-spotify-state="authorized"] .text-top {
+    color: #1db954;
+  }
+
+  .spotify-widget[data-spotify-state="needs-reconnect"] .text-top,
+  .spotify-widget[data-spotify-state="not-configured"] .text-top {
+    color: #f4c95d;
+  }
+
+  .spotify-widget[data-spotify-state="offline"] .text-top {
+    color: #f87171;
+  }
+  
+  .spotify-avatar {
+    width: 35px;
+    height: 35px;
+    background: url("../images/spotify_logo.png") no-repeat center center;
+    background-size: contain; 
+    background-color: transparent; 
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .spotify-widget.has-profile-image .spotify-avatar {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(9, 17, 32, 1);
+  }
+  
+  .text-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-left: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  
+  .text-top {
+    color: #898FAB;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .text-bottom {
+    color: #898FAB;
+    font-size: 12px;
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .spotify-arrow {
+    width: 30px;
+    height: 30px;
+    background: url("../images/v102_34.png") no-repeat center center;
+    background-size: contain;
+    margin-left: auto;
+  }
+  
+  /* ==========================================
+     HEADER & TOOLBARS (GLASS MODE)
+     ========================================== */
+  .header {
+    background: transparent; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); 
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 99px;
+    flex-shrink: 0;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .header-avatar {
+    width: 49px;
+    height: 49px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-image: url("../images/v102_34.png"); 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px; 
+    border-radius: 50%; 
+    cursor: pointer;
+    transform: scaleX(-1); 
+  }
+  
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .title-large {
+    font-family: 'Inria Sans', sans-serif;
+    font-size: 30px;
+    color: rgba(218,217,219,1);
+    margin: 0;
+  }
+  
+  .subtitle {
+    font-size: 20px;
+    color: rgba(137,143,171,1);
+  }
+  
+  .header-toolbars {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    background: url("../images/v117_153.png") no-repeat center center;
+    background-size: cover;
+    height: 49px;
+    padding: 0 16px;
+    border-radius: 25px;
+    gap: 16px;
+  }
+  
+  .toolbar-group.small {
+    background: url("../images/v117_154.png") no-repeat center center;
+    width: 124px;
+    justify-content: space-between;
+  }
+  
+  .icon-base {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
+  }
+  
+  .icon-gallery { width: 30px; height: 30px; background-image: url("../images/v144_86.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-camera { width: 31px; height: 30px; background-image: url("../images/v144_143.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-send { width: 30px; height: 28px; background-image: url("../images/v144_142.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-voice { width: 30px; height: 30px; background-image: url("../images/v144_141.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-aa { width: 32px; height: 31px; background-image: url("../images/v144_140.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-compass { width: 32px; height: 33px; background-image: url("../images/v144_144.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  
+  .icon-check { 
+    width: 49px; 
+    height: 49px; 
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-image: url("../images/v144_145.png"); 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-size: 32px; 
+    border-radius: 50%; 
+    cursor: pointer;
+  }
+  
+  .icon-cloud { width: 40px; height: 30px; background-image: url("../images/v144_146.png"); background-size: contain; background-repeat: no-repeat; background-position: center; }
+  .icon-dots { font-size: 30px; color: #fff; line-height: 1; letter-spacing: 2px; cursor: pointer; }
+  
+  /* ==========================================
+   EDITOR (LEFT COLUMN)
+   ========================================== */
+   .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 32px;
+    padding: 32px;
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden; 
+    align-items: start; 
+    transition: grid-template-columns 0.6s ease, gap 0.6s ease; 
+  }
+  
+  .journal-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 60px; 
+  }
+  
+  .editor-prompt {
+    font-size: 15px;
+    color: rgba(137,143,171,1);
+  }
+  
+  .journal-title {
+    font-family: 'Inria Sans', sans-serif;
+    font-size: 30px;
+    color: rgba(218,217,219,1);
+    border: none;
+    background: none;
+    outline: none;
+  }
+  
+  .journal-text {
+    font-size: 20px;
+    color: rgba(218,217,219,1);
+    line-height: 1.5;
+    border: none;
+    background: none;
+    outline: none;
+    resize: none;
+    flex-grow: 1;
+    min-height: 400px; 
+  }
+  
+  ::placeholder {
+    color: rgba(137,143,171,0.6);
+  }
+  
+  .editor-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .pill-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .pill {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px; 
+    height: 49px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 8px;
+    color: rgba(218,217,219,1);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  
+  .pill.small {
+    height: 40px;
+  }
+  
+  .pill-icon { font-size: 20px; }
+  
+  /* ==========================================
+     WIDGETS (RIGHT COLUMN)
+     ========================================== */
+  .side-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 60px; 
+  width: 420px; 
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+  
+  .widget {
+    background: transparent;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15); 
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .widget.song { min-height: 240px; height: auto; background-image: none; }
+  .widget.emotion { height: 200px; background-image: none; gap: 16px;}
+  .widget.reflection { height: 270px; background-image: none; gap: 16px;}
+  
+  .widget-header {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(218,217,219,1);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .song-cover {
+    background: rgba(217,217,217,1);
+    border-radius: 5px;
+  }
+  .song-title { font-size: 20px; color: rgba(218,217,219,1); }
+  .song-artist { font-size: 20px; color: rgba(137,143,171,1); }
+
+  /* SPOTIFY SLIDER SPECIFIC STYLES */
+  .spotify-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .spotify-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+  }
+  
+  .emotion-title { font-size: 20px; color: rgba(218,217,219,1); }
+  .emotion-row { display: flex; justify-content: space-between; align-items: center; }
+  .emotion-label { font-size: 15px; color: rgba(137,143,171,1); }
+  .emotion-val { font-size: 20px; color: rgba(218,217,219,1); }
+  
+  .reflection-title { font-size: 20px; color: rgba(218,217,219,1); }
+  .reflection-text { font-size: 15px; color: rgba(137,143,171,1); line-height: 1.4; }
+  
+ /* ==========================================
+   AMBIENT AURA (DYNAMIC PHYSICS)
+   ========================================== */
+#ambient-aura {
+  position: fixed;
+  top: -10%; left: -10%; right: -10%; bottom: -10%; 
+  z-index: 0; 
+  background-size: cover;
+  background-position: center;
+  filter: blur(50px) saturate(200%); 
+  
+  opacity: 0.5; 
+  transform: scale(1);
+  
+  transition: background-image 1.5s ease-in-out, opacity 0.3s ease, transform 0.15s ease-out; 
+  pointer-events: none; 
+}
+
+  /* ==========================================
+   BREATHING WIDGET ANIMATION
+   ========================================== */
+@keyframes glassy-pulse {
+  0% { 
+    box-shadow: 0 0 0px rgba(255, 255, 255, 0); 
+    border-color: rgba(255, 255, 255, 0.15); 
+    background: transparent;
+  }
+  50% { 
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.25); 
+    border-color: rgba(255, 255, 255, 0.55);       
+    background: rgba(255, 255, 255, 0.03); 
+  }
+  100% { 
+    box-shadow: 0 0 0px rgba(255, 255, 255, 0); 
+    border-color: rgba(255, 255, 255, 0.15); 
+    background: transparent;
+  }
+}
+
+/* ==========================================
+   CINEMATIC FOCUS MODE (EXPANDING CANVAS)
+   ========================================== */
+.sidebar, .header, .editor-bottom {
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+body.is-focused .sidebar,
+body.is-focused .header,
+body.is-focused .editor-bottom {
+  opacity: 0.15; 
+  filter: blur(4px); 
+}
+
+body.is-focused .content-grid {
+  grid-template-columns: 1fr 0px; 
+  gap: 0px; 
+}
+
+body.is-focused .side-widgets {
+  opacity: 0; 
+  pointer-events: none; 
+  transform: translateX(100px); 
+}
+
+body.theme-blue.is-focused .sidebar,
+body.theme-blue.is-focused .header,
+body.theme-blue.is-focused .editor-bottom {
+  opacity: 0.3; 
+  filter: blur(2px);
+}
+  
+  /* ==========================================
+     THEME TOGGLE: SOLID BLUE MODE
+     ========================================== */
+  body.theme-blue .sidebar {
+    background: rgba(17, 28, 54, 1);
+    backdrop-filter: none;
+    border: 2px solid rgba(33,41,57,1); 
+  }
+  
+  body.theme-blue .main-content {
+    background: rgba(9, 17, 32, 1);
+    backdrop-filter: none;
+    border: 2px solid rgba(33,41,57,1); 
+  }
+  
+  body.theme-blue .header {
+    background: rgba(17,28,54,1) !important;
+    border-bottom: 2px solid rgba(33,41,57,1) !important;
+  }
+  
+  body.theme-blue .widget {
+    background-color: rgba(25, 35, 66, 1) !important;
+    backdrop-filter: none;
+    border: 2px solid rgba(33,41,57,1) !important;
+  }
+  
+  body.theme-blue .widget.song { background-image: url("../images/v117_180.png") !important; }
+  body.theme-blue .widget.emotion { background-image: url("../images/v117_185.png") !important; }
+  body.theme-blue .widget.reflection { background-image: url("../images/v117_202.png") !important; }
+  
+  body.theme-blue .mood-widget {
+    background: rgba(26,36,66,1) !important;
+    backdrop-filter: none;
+    border: 2px solid rgba(31,39,55,1) !important;
+  }
+  
+  body.theme-blue .mood-bg {
+    display: block !important; 
+  }
+  
+  body.theme-blue .pill {
+    background: rgba(26,36,66,1) !important;
+    border: 2px solid rgba(31,39,55,1) !important;
+  }
+
+  /* FORCED SPECIFICITY: Guaranteed highlight in Blue Theme */
+  body.theme-blue .pill.active-mood {
+    border: 2px solid #79A3F5 !important;
+    background: rgba(121, 163, 245, 0.1) !important; 
+  }
+
+  /* Base theme highlight */
+  .pill.active-mood {
+    border-color: #79A3F5 !important;
+  }
+  
+  body.theme-blue .header-avatar, 
+  body.theme-blue .icon-check {
+    background-color: rgba(26,36,66,1) !important;
+  }
+  
+  body.theme-blue #ambient-aura {
+    opacity: 0 !important; 
+  }
+  
+  body.theme-blue ::-webkit-scrollbar-track {
+    background: rgba(9,17,32,1) !important;
+  }
+  
+  body.theme-blue ::-webkit-scrollbar-thumb {
+    background: rgba(33,41,57,1) !important;
+  }
+  
+  body.theme-blue ::-webkit-scrollbar-thumb:hover {
+    background: rgba(137,143,171,0.5) !important;
+  }
+  
+  body.theme-blue ::-webkit-scrollbar-corner {
+    background: rgba(9,17,32,1) !important;
+  }
+  
+  body.theme-blue ::selection {
+    background: rgba(137,143,171,0.5); 
+  }
